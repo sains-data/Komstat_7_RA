@@ -1,0 +1,97 @@
+---
+title: Estimasi Interval Kepercayaan Waktu Tunggu Bus Kampus ITERA Menggunakan Metode
+  Bootstrap untuk Evaluasi Efisiensi Transportasi Kampus
+author: "Kelompok_7_RA"
+date: "2025-11-19"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{r}
+# --- 1. PEMBANGKITAN BILANGAN ACAK (DATA SIMULASI) ---
+set.seed(2025) # Seed diatur agar hasil konsisten (reproducible) saat dicek dosen
+n_sample_awal <- 40 # Anggap kita hanya sempat survei 40 mahasiswa
+
+# Generate data: shape=2.5, scale=1.2 (rata-rata teoritis = 3 menit)
+data_waktu_tunggu <- rgamma(n_sample_awal, shape = 2.5, scale = 1.2)
+
+# Teknik Wrangling Sederhana: Pembulatan 2 desimal
+data_waktu_tunggu <- round(data_waktu_tunggu, 2)
+
+# Menampilkan data awal
+cat("Data Sampel Awal (40 Responden):\n")
+print(head(data_waktu_tunggu))
+```
+
+```{r}
+# --- 2. PENGEMBANGAN PEMROGRAMAN FUNGSI R ---
+# Fungsi kustom untuk melakukan Bootstrap Mean
+# Input: data (vektor), B (jumlah resampling)
+bootstrap_manual <- function(data, B = 1000) {
+  
+  n <- length(data)
+  boot_stats <- numeric(B) # Vektor kosong untuk menyimpan hasil
+  
+  # --- 3. ALGORITMA PEMROGRAMAN ITERATIF ---
+  for (i in 1:B) {
+    # Resampling Method: Bootstrap (pengambilan acak DENGAN pengembalian)
+    sample_boot <- sample(data, n, replace = TRUE)
+    
+    # Hitung statistik (mean) dari sampel bootstrap
+    boot_stats[i] <- mean(sample_boot)
+  }
+  
+  return(boot_stats)
+}
+```
+
+```{r}
+# --- 4. EKSEKUSI BOOTSTRAP ---
+# Melakukan resampling sebanyak 10.000 kali
+B_iterasi <- 10000
+hasil_bootstrap <- bootstrap_manual(data_waktu_tunggu, B = B_iterasi)
+
+# Menghitung Interval Kepercayaan (Confidence Interval) 95%
+ci_lower <- quantile(hasil_bootstrap, 0.025)
+ci_upper <- quantile(hasil_bootstrap, 0.975)
+rataan_boot <- mean(hasil_bootstrap)
+
+cat("\n=== HASIL ESTIMASI BOOTSTRAP ===\n")
+cat("Rata-rata Waktu Tunggu (Estimasi):", round(rataan_boot, 2), "menit\n")
+cat("95% Confidence Interval: [", round(ci_lower, 2), " - ", round(ci_upper, 2), "] menit\n")
+```
+
+```{r}
+# --- 5. VISUALISASI DATA ---
+# Membuat Data Frame untuk ggplot
+df_boot <- data.frame(Rataan = hasil_bootstrap)
+
+# Plot Distribusi Sampling
+plot_boot <- ggplot(df_boot, aes(x = Rataan)) +
+  # Histogram
+  geom_histogram(aes(y = ..density..), bins = 40, fill = "#0073C2", color = "white", alpha = 0.7) +
+  # Garis densitas halus
+  geom_density(color = "darkblue", size = 1) +
+  # Garis Interval Kepercayaan (Merah Putus-putus)
+  geom_vline(aes(xintercept = ci_lower), color = "red", linetype = "dashed", size = 1) +
+  geom_vline(aes(xintercept = ci_upper), color = "red", linetype = "dashed", size = 1) +
+  # Garis Rata-rata (Hitam)
+  geom_vline(aes(xintercept = rataan_boot), color = "black", size = 1) +
+  # Label dan Judul
+  labs(title = "Distribusi Sampling Bootstrap: Waktu Tunggu lift GKU 1 ITERA",
+       subtitle = paste("B =", B_iterasi, "Iterasi | CI 95%: [", round(ci_lower, 2), "-", round(ci_upper, 2), "] menit"),
+       x = "Rata-rata Waktu Tunggu (Menit)",
+       y = "Densitas Probabilitas",
+       caption = "Analisis: Kelompok 7_RA (Sains Data ITERA)") +
+  theme_minimal() +
+  theme(plot.title = element_text(face = "bold", size = 14))
+
+# Tampilkan Plot
+print(plot_boot)
+
+# Simpan plot otomatis (opsional, agar tidak perlu export manual)
+ggsave("Poster_Chart_Bootstrap.png", plot = plot_boot, width = 10, height = 6)
+```
