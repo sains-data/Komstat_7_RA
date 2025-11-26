@@ -2,7 +2,8 @@
 
 [![R](https://img.shields.io/badge/R-276DC3?style=flat&logo=r&logoColor=white)](https://www.r-project.org/)
 [![RMarkdown](https://img.shields.io/badge/RMarkdown-75AADB?style=flat&logo=markdown&logoColor=white)](https://rmarkdown.rstudio.com/)
-[![Status](https://img.shields.io/badge/Status-Complete-success)](https://github.com)
+
+**Quick Access:** 📹 [Video Presentasi](https://drive.google.com/file/d/1kyf1IXeOCkpdk5U8mBev7XJycWZO6VaV/view?usp=sharing) • 📄 [Laporan PDF](Laporan_7_RA.pdf) • 🎨 [Poster](Poster_7_RA.pdf)
 
 Tugas Besar Komputasi Statistik - Program Studi Sains Data, Institut Teknologi Sumatera
 
@@ -10,11 +11,11 @@ Tugas Besar Komputasi Statistik - Program Studi Sains Data, Institut Teknologi S
 
 ## Anggota Kelompok 7
 
-| Nama                        | NIM       |
-|-----------------------------|-----------|
-| Fairuz Ary Syifa           | 123450044 |
-| Arya Muda Siregar          | 123450063 |
-| Syahrialdi Rachim Akbar    | 123450093 |
+| NIM       | Nama                        |
+|-----------|----------------------------|
+| 123450044 | Fairuz Ary Syifa           |
+| 123450063 | Arya Muda Siregar          |
+| 123450093 | Syahrialdi Rachim Akbar    |
 
 ---
 
@@ -25,9 +26,12 @@ Komstat/
 │
 ├── Code_7_RA.Rmd              # Kode utama implementasi Bootstrap (R Markdown)
 ├── Laporan_7_RA.pdf           # Laporan lengkap format akademik (5 BAB)
+├── Link_Video_7_RA.txt        # Link Google Drive video presentasi
 ├── PPT_7_RA.pdf               # Presentasi poster proyek
+├── Poster_7_RA.pdf            # Poster presentasi (PDF)
 ├── gambar/
-│   └── Dist_Bootstrap.png     # Visualisasi distribusi sampling Bootstrap
+│   ├── Dist_Bootstrap.png     # Visualisasi distribusi sampling Bootstrap
+│   └── Poster_7_RA.png        # Poster presentasi (PNG)
 └── README.md                  # Dokumentasi proyek 
 ```
 
@@ -71,15 +75,11 @@ install.packages("rmarkdown")
 
 ### Eksekusi
 1. Buka file `Code_7_RA.Rmd` di RStudio
-2. Set working directory ke folder proyek:
-   ```r
-   setwd("/path/to/Komstat")
-   ```
-3. Jalankan semua chunk kode secara berurutan, atau gunakan:
+2. Jalankan semua chunk kode secara berurutan, atau gunakan:
    ```r
    rmarkdown::render("Code_7_RA.Rmd")
    ```
-4. Output berupa HTML dan plot PNG akan tersimpan otomatis
+3. Output berupa HTML dan plot PNG akan tersimpan otomatis
 
 ---
 
@@ -103,6 +103,10 @@ install.packages("rmarkdown")
 - Garis merah putus-putus menandai batas Confidence Interval 95%
 - Garis hitam solid menunjukkan rata-rata estimasi (2.95 menit)
 - Distribusi membentuk kurva bell-shaped sesuai Central Limit Theorem
+
+### Poster Presentasi
+
+![Poster Proyek](gambar/Poster_7_RA.png)
 
 ---
 
