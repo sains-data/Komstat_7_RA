@@ -3,7 +3,7 @@
 [![R](https://img.shields.io/badge/R-276DC3?style=flat&logo=r&logoColor=white)](https://www.r-project.org/)
 [![RMarkdown](https://img.shields.io/badge/RMarkdown-75AADB?style=flat&logo=markdown&logoColor=white)](https://rmarkdown.rstudio.com/)
 
-**Quick Access:** 📹 [Video Presentasi](https://drive.google.com/file/d/1kyf1IXeOCkpdk5U8mBev7XJycWZO6VaV/view?usp=sharing) • 📄 [Laporan PDF](Laporan_7_RA.pdf) • 🎨 [Poster](Poster_7_RA.pdf)
+**Quick Access:** 📹 [Video](https://drive.google.com/file/d/1kyf1IXeOCkpdk5U8mBev7XJycWZO6VaV/view?usp=sharing) • 📄 [Laporan PDF](Laporan_7_RA.pdf) • 🎨 [Poster](Poster_7_RA.pdf)
 
 Tugas Besar Komputasi Statistik - Program Studi Sains Data, Institut Teknologi Sumatera
 
